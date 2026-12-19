@@ -27,6 +27,7 @@
       "clientId": "pdns-admin-lite-spa",
       "name": "pdns-admin-lite",
       "enabled": true,
+      "fullScopeAllowed": false,
       "publicClient": true,
       "protocol": "openid-connect",
       "standardFlowEnabled": true,
