@@ -120,7 +120,7 @@ When using an external Keycloak, disable the bundled `keycloak` service.
 - Docker Engine with Docker Compose v2
 
 For local development:
-- Python ≥ 3.12 with [uv](https://docs.astral.sh/uv/)
+- Python ≥ 3.14 with [uv](https://docs.astral.sh/uv/)
 - Node.js ≥ 24
 
 ## Quick Setup
@@ -262,7 +262,7 @@ npm audit
 ```
 
 TypeScript uses the 6.0 release line because `vue-tsc` currently relies on the
-JavaScript compiler API. The Node.js type definitions follow Node 24, the runtime
+JavaScript compiler API. The Node.js type definitions follow Node 26, the runtime
 used by CI and the frontend Docker build.
 
 Commit the manifests together with `backend/uv.lock` and the relevant

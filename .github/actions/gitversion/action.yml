@@ -14,9 +14,11 @@
 # Design: always computes all outputs; consumers pick what they need. The
 # owner output is GHCR-specific — repos that don't push images ignore it.
 #
-# Version: 1.0.0 (2026-07-18)
+# Version: 2.0.0 (2026-12-19)
 #
 # Changelog:
+#   2.0.0 - Move to GitTools Actions v5 with GitVersion 7.0.x (requires the
+#           v7 GitVersion.yml structure).
 #   1.0.0 - Baseline: GitVersion execution + short SHA + lowercase owner,
 #           adapted from blog's gitversion action (assembly outputs dropped).
 
@@ -40,12 +42,12 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: gittools/actions/gitversion/setup@v4
+    - uses: gittools/actions/gitversion/setup@v5
       with:
-        versionSpec: "6.x"
+        versionSpec: "7.0.x"
 
     - id: gitversion
-      uses: gittools/actions/gitversion/execute@v4
+      uses: gittools/actions/gitversion/execute@v5
 
     - id: sha
       shell: bash
