@@ -56,7 +56,7 @@ services:
   # Demo PowerDNS: SQLite backend baked into the image, no volume on purpose —
   # every `up` starts clean and pdns-seed makes the state deterministic.
   pdns:
-    image: powerdns/pdns-auth-48:4.8.3
+    image: powerdns/pdns-auth-51:5.1.8
     # PDNS_AUTH_API_KEY alone makes the image enable api+webserver on
     # 0.0.0.0 (allow-from 0.0.0.0/0); everything else goes as CLI flags.
     environment:
@@ -70,7 +70,7 @@ services:
       retries: 12
 
   pdns-seed:
-    image: curlimages/curl:8.11.1
+    image: curlimages/curl:8.24.0
     entrypoint: ["sh", "/seed.sh"]
     environment:
       PDNS_API_URL: "http://pdns:8081/api/v1"
@@ -88,11 +88,14 @@ services:
   # the edge (see Caddyfile), so admin operations go through
   # `docker compose exec keycloak /opt/keycloak/bin/kcadm.sh`.
   keycloak:
-    image: quay.io/keycloak/keycloak:26.3
+    image: quay.io/keycloak/keycloak:26.8
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: "${KC_ADMIN_USER:-admin}"
       KC_BOOTSTRAP_ADMIN_PASSWORD: "${KC_ADMIN_PASSWORD:-changeme-dev-admin}"
+      # Since 26.6, start-dev binds to localhost by default; Caddy reaches it
+      # over the compose network, so listen on all interfaces.
+      KC_HTTP_HOST: "0.0.0.0"
       KC_HTTP_RELATIVE_PATH: /auth
       KC_HOSTNAME: "${PUBLIC_ORIGIN:-http://localhost:8080}/auth"
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"

@@ -1,7 +1,8 @@
 # backend/Dockerfile
-# Version: 1.3.0 (2026-10-09)
+# Version: 1.4.0 (2026-12-19)
 #
 # Changelog:
+#   1.4.0 - Move to Python 3.14 and uv 0.14.0.
 #   1.3.0 - Install locked runtime dependencies with uv on Python 3.12.
 #   1.2.1 - No functional change. Touches this file only so backend/ falls
 #           inside release.yml's paths filter (backend/**, frontend/**) for
@@ -19,9 +20,9 @@
 #           running container's version is inspectable without a registry tag.
 #   1.0.0 - Baseline: single-stage image, Poetry main deps only.
 
-FROM python:3.12-slim
+FROM python:3.14-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.12.24 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /bin/uv
 
 ENV PYTHONUNBUFFERED=1 \
     UV_PYTHON_DOWNLOADS=never \

@@ -30,9 +30,12 @@
 #   - chore/* and hotfix/* are the only branches sourced from master; every other
 #     topic branches from develop. chore bypasses the release cycle (gitflow Flow 5).
 #
-# Version: 1.1.0 (2026-07-18)
+# Version: 2.0.0 (2026-12-19)
 #
 # Changelog:
+#   2.0.0 (2026-12-19) - Migrate to the GitVersion 7 configuration structure
+#       (settings nested under 'calculation:'), required by GitTools Actions v5.
+#       Branch rules are unchanged; output matches 'gitversion config migrate'.
 #   1.1.0 (2026-07-18) - Add the ci/* branch type (increment None, sourced from
 #       develop) so CI/build-tooling changes get a first-class no-bump branch
 #       instead of falling through to GitVersion's unknown-branch fallback.
@@ -44,86 +47,87 @@
 #       prevent-increment.of-merged-branch overrides on master/develop (no-ops for
 #       this repo's merges).
 
-mode: ContinuousDeployment
+calculation:
+  mode: ContinuousDeployment
 
-commit-message-incrementing: Disabled
+  commit-message-incrementing: Disabled
 
-branches:
-  master:
-    regex: ^master$
-    label: ""
-    increment: Patch
-    is-main-branch: true
+  branches:
+    master:
+      regex: ^master$
+      label: ""
+      increment: Patch
+      is-main-branch: true
 
-  develop:
-    regex: ^develop$
-    label: dev
-    increment: Minor
-    track-merge-target: false
-    source-branches: [master]
+    develop:
+      regex: ^develop$
+      label: dev
+      increment: Minor
+      track-merge-target: false
+      source-branches: [master]
 
-  feature:
-    regex: ^feat(ure)?/
-    label: feat
-    increment: Minor
-    source-branches: [develop]
+    feature:
+      regex: ^feat(ure)?/
+      label: feat
+      increment: Minor
+      source-branches: [develop]
 
-  fix:
-    regex: ^fix/
-    label: fix
-    increment: Patch
-    source-branches: [develop]
+    fix:
+      regex: ^fix/
+      label: fix
+      increment: Patch
+      source-branches: [develop]
 
-  perf:
-    regex: ^perf/
-    label: perf
-    increment: Patch
-    source-branches: [develop]
+    perf:
+      regex: ^perf/
+      label: perf
+      increment: Patch
+      source-branches: [develop]
 
-  refactor:
-    regex: ^refactor/
-    label: refactor
-    increment: None
-    source-branches: [develop]
+    refactor:
+      regex: ^refactor/
+      label: refactor
+      increment: None
+      source-branches: [develop]
 
-  docs:
-    regex: ^docs/
-    label: docs
-    increment: None
-    source-branches: [develop]
+    docs:
+      regex: ^docs/
+      label: docs
+      increment: None
+      source-branches: [develop]
 
-  style:
-    regex: ^style/
-    label: style
-    increment: None
-    source-branches: [develop]
+    style:
+      regex: ^style/
+      label: style
+      increment: None
+      source-branches: [develop]
 
-  test:
-    regex: ^test/
-    label: test
-    increment: None
-    source-branches: [develop]
+    test:
+      regex: ^test/
+      label: test
+      increment: None
+      source-branches: [develop]
 
-  ci:
-    regex: ^ci/
-    label: ci
-    increment: None
-    source-branches: [develop]
+    ci:
+      regex: ^ci/
+      label: ci
+      increment: None
+      source-branches: [develop]
 
-  release:
-    regex: ^release/
-    label: rc
-    increment: Minor
-    source-branches: [develop]
+    release:
+      regex: ^release/
+      label: rc
+      increment: Minor
+      source-branches: [develop]
 
-  hotfix:
-    regex: ^hotfix/
-    label: hotfix
-    increment: Patch
-    source-branches: [master]
+    hotfix:
+      regex: ^hotfix/
+      label: hotfix
+      increment: Patch
+      source-branches: [master]
 
-  chore:
-    regex: ^chore/
-    label: chore
-    increment: None
-    source-branches: [master]
+    chore:
+      regex: ^chore/
+      label: chore
+      increment: None
+      source-branches: [master]

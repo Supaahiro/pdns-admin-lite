@@ -8,9 +8,9 @@
     "branch on push). An override object is shallow-merged over 'toolchain'."
   ],
   "toolchain": {
-    "node": "24",
-    "python": "3.12",
-    "uv": "0.12.24"
+    "node": "26",
+    "python": "3.14",
+    "uv": "0.14.0"
   },
   "branchOverrides": {}
 }
