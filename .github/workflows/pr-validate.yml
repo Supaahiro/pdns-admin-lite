@@ -1,7 +1,8 @@
 # .github/workflows/pr-validate.yml
-# Version: 1.2.1 (2026-10-09)
+# Version: 1.3.0 (2026-12-19)
 #
 # Changelog:
+#   1.3.0 - Move to actions/setup-python v7 and astral-sh/setup-uv v10.4.2.
 #   1.2.1 - Pin setup-uv to its published v9.0.0 tag (no v9 alias exists).
 #   1.2.0 - Use uv with a locked install; check Docker builds on dependency changes.
 #   1.1.0 - New docker job: builds — without pushing — whichever image's
@@ -85,7 +86,7 @@ jobs:
 
       - name: Setup Python
         if: steps.filter.outputs.yaml == 'true'
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ steps.toolchain.outputs.python }}
 
@@ -112,12 +113,12 @@ jobs:
         uses: ./.github/actions/toolchain
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ steps.toolchain.outputs.python }}
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v9.0.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: ${{ steps.toolchain.outputs.uv }}
           enable-cache: true

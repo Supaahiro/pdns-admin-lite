@@ -1,7 +1,8 @@
 # frontend/Dockerfile
-# Version: 1.3.0 (2026-07-19)
+# Version: 1.4.0 (2026-12-19)
 #
 # Changelog:
+#   1.4.0 - Build on node:26-alpine and serve from nginx:1.30-alpine.
 #   1.3.0 - Extend the runtime-injection pattern from 1.2.0 to OIDC_AUTHORITY
 #           and OIDC_CLIENT_ID: a Keycloak on a different origin than the SPA
 #           (e.g. a platform Keycloak instead of the bundled one) needs an
@@ -27,7 +28,7 @@
 #   1.0.0 - Baseline: two-stage build — Vite production build on
 #           node:24-alpine, served by nginx.
 
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 
 WORKDIR /app
 
@@ -48,7 +49,7 @@ ENV VITE_APP_VERSION=${BUILD_VERSION} \
 
 RUN npm run build
 
-FROM nginx:1.28-alpine
+FROM nginx:1.30-alpine
 
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/app.conf

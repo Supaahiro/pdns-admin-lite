@@ -36,15 +36,15 @@ All `uses:` references must match this table (pins adopted from `blog`, 2026-07-
 |--------|---------------|
 | `actions/checkout` | `@v7` |
 | `actions/setup-node` | `@v7` |
-| `actions/setup-python` | `@v6` |
-| `astral-sh/setup-uv` | `@v9.0.0` |
+| `actions/setup-python` | `@v7` |
+| `astral-sh/setup-uv` | `@v10.4.2` |
 | `dorny/paths-filter` | `@v4` |
 | `docker/login-action` | `@v4` |
 | `docker/setup-buildx-action` | `@v4` |
 | `docker/build-push-action` | `@v7` |
 | `softprops/action-gh-release` | `@v3` |
-| `gittools/actions/gitversion/setup` | `@v4` |
-| `gittools/actions/gitversion/execute` | `@v4` |
+| `gittools/actions/gitversion/setup` | `@v5` |
+| `gittools/actions/gitversion/execute` | `@v5` |
 
 ## Composite Actions
 
@@ -135,9 +135,9 @@ and `frontend/` now that this project is its own repo, and restructured onto
 the blog paths-filter/toolchain pattern.
 
 Backend validation uses `uv sync --locked` and `uv run --locked pytest -v` on
-Python 3.12, the minimum supported version. `astral-sh/setup-uv` installs the
+Python 3.14, the minimum supported version. `astral-sh/setup-uv` installs the
 toolchain's uv version and caches dependencies using `backend/uv.lock`.
-Frontend validation uses `npm ci && npm run build` on Node 24.
+Frontend validation uses `npm ci && npm run build` on Node 26.
 
 The `docker` job builds (never pushes) whichever image's Dockerfile or dependency files changed,
 reusing the release build's `type=gha` cache read-only (`cache-from` only) —
