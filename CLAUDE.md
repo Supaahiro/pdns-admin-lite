@@ -18,7 +18,7 @@ Do not modify this document without the user's explicit consent.
 ## What pdns-admin-lite is
 
 A web interface for managing DNS records on a PowerDNS Authoritative server.
-The backend is a Python 3.12+ FastAPI adapter over the PowerDNS REST API, with
+The backend is a Python 3.14+ FastAPI adapter over the PowerDNS REST API, with
 JWT/JWKS authentication. The frontend uses Vue 3, TypeScript, and Vite.
 
 Docker Compose runs the backend, the frontend served by nginx, a Caddy edge proxy,
