@@ -1,7 +1,9 @@
 # frontend/Dockerfile
-# Version: 1.4.0 (2026-12-19)
+# Version: 1.5.0 (2026-12-19)
 #
 # Changelog:
+#   1.5.0 - Serve from nginx:1.31.11-alpine. nginx.conf uses add_header_inherit
+#           so the locations that set Cache-Control keep the security headers.
 #   1.4.0 - Build on node:26-alpine and serve from nginx:1.30-alpine.
 #   1.3.0 - Extend the runtime-injection pattern from 1.2.0 to OIDC_AUTHORITY
 #           and OIDC_CLIENT_ID: a Keycloak on a different origin than the SPA
@@ -49,7 +51,7 @@ ENV VITE_APP_VERSION=${BUILD_VERSION} \
 
 RUN npm run build
 
-FROM nginx:1.30-alpine
+FROM nginx:1.31.11-alpine
 
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/app.conf
